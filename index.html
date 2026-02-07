@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+        .handwritten {
+            font-family: 'Caveat', cursive;
+        }
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            color: #ff85a1;
+            opacity: 0.6;
+            animation: float Up 6s infinite ease-in;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+        .shake:hover {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            50% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="floating-hearts" id="heart-bg"></div>
+
+    <div class="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-[0_20px_50px_rgba(255,182,193,0.5)] max-w-lg w-full text-center border-4 border-pink-100 relative">
+        
+        <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-white p-4 rounded-full shadow-lg">
+            <span class="text-5xl">💌</span>
+        </div>
+
+        <h1 class="handwritten text-5xl md:text-6xl text-pink-500 mb-6">Hello Mammi...</h1>
+
+        <div class="space-y-4 mb-8">
+            <p class="text-gray-600 text-lg md:text-xl italic leading-relaxed">
+                "Nakupenda Sana mammi na nataka iyo day ikuwe one of our beautiful memories"
+            </p>
+        </div>
+
+        <h2 class="text-2xl font-semibold text-gray-800 mb-10">Will you be my Valentine? 🌹</h2>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" id="btn-group">
+            <button onclick="showLove()" 
+                    class="bg-pink-500 hover:bg-pink-600 text-white text-xl font-bold px-10 py-4 rounded-2xl transition-all transform hover:scale-110 active:scale-95 shake shadow-lg">
+                YES! ❤️
+            </button>
+            
+            <button id="no-btn" onmouseover="runAway()" 
+                    class="bg-gray-100 text-gray-400 px-8 py-3 rounded-2xl font-medium transition-all">
+                No
+            </button>
+        </div>
+
+        <div id="success" class="hidden">
+            <h3 class="handwritten text-5xl text-pink-500 mb-4 animate-bounce">Yay! ❤️❤️❤️</h3>
+            <p class="text-gray-600 text-lg">You've made me the luckiest person! I can't wait.</p>
+            <div class="mt-6 text-5xl">🎊</div>
+        </div>
+    </div>
+
+    <script>
+        // Create background floating hearts
+        const bg = document.getElementById('heart-bg');
+        const heartIcons = ['❤️', '💖', '🌸', '✨', '💕'];
+        
+        for (let i = 0; i < 20; i++) {
+            const h = document.createElement('div');
+            h.className = 'heart';
+            h.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            h.style.animationDelay = Math.random() * 5 + 's';
+            h.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            bg.appendChild(h);
+        }
+
+        // Make the "No" button run away
+        function runAway() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.zIndex = '100';
+        }
+
+        // Handle the Yes click
+        function showLove() {
+            document.getElementById('btn-group').classList.add('hidden');
+            document.getElementById('success').classList.remove('hidden');
+            
+            // Burst of hearts
+            for(let i=0; i<30; i++) {
+                setTimeout(createConfettiHeart, i * 50);
+            }
+        }
+
+        function createConfettiHeart() {
+            const h = document.createElement('div');
+            h.innerHTML = '❤️';
+            h.className = 'fixed text-3xl pointer-events-none';
+            h.style.left = '50%';
+            h.style.top = '50%';
+            h.style.transition = 'all 2s ease-out';
+            document.body.appendChild(h);
+
+            const destX = (Math.random() - 0.5) * 100 + 'vw';
+            const destY = (Math.random() - 0.5) * 100 + 'vh';
+
+            setTimeout(() => {
+                h.style.transform = `translate(${destX}, ${destY}) scale(2)`;
+                h.style.opacity = '0';
+            }, 50);
+
+            setTimeout(() => h.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
